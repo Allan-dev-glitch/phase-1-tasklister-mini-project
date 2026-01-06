@@ -1,29 +1,26 @@
-document.addEventListener("DOMContentLoaded", () => {
-  // your code here
-  document.addEventListener("DOMContentLoaded", () => {
-  const form = document.getElementById("create-task-form");
-  const taskList = document.getElementById("tasks"); // matches your HTML
+// Select the form
+const form = document.getElementById("create-task-form");
 
-  // Listen for form submission
-  form.addEventListener("submit", (event) => {
-    event.preventDefault(); // stop page from reloading
+// Add submit event listener
+form.addEventListener("submit", (event) => {
+  event.preventDefault(); // prevent page reload
 
-    // Get the input value
-    const taskInput = event.target["new-task-description"].value;
+  // Get the value from input
+  const taskDescription = event.target["new-task-description"].value;
 
-    // Create and add task to the list
-    buildToDo(taskInput);
+  // Call function to add task to list
+  buildToDo(taskDescription);
 
-    // Clear the input field
-    event.target.reset();
-  });
-
-  // Function to create and append a new task
-  function buildToDo(task) {
-    const li = document.createElement("li");
-    li.textContent = task;
-    taskList.appendChild(li);
-  }
+  // Clear the input field
+  event.target.reset();
 });
 
-});
+// Function to build and append task
+function buildToDo(task) {
+  const taskList = document.getElementById("task");
+
+  const li = document.createElement("li");
+  li.textContent = task;
+
+  taskList.appendChild(li);
+}
