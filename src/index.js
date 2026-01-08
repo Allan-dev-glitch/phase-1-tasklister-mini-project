@@ -6,7 +6,8 @@ form.addEventListener("submit", (event) => {
   event.preventDefault(); // prevent page reload
 
   // Get the value from input
-  const taskDescription = event.target["new-task-description"].value;
+  const taskDescription = event.target["new-task-description"].value.trim();
+  if (!taskDescription) return;
 
   // Call function to add task to list
   buildToDo(taskDescription);
